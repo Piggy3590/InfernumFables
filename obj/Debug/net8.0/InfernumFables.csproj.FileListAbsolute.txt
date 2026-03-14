@@ -1,0 +1,16 @@
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\InfernumFables.deps.json
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\InfernumFables.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\InfernumFables.pdb
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\CalamityFables_v0.1.16.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\CalamityMod_v2.1.1.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\bin\Debug\net8.0\InfernumMode_v2.0.1.26.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.csproj.AssemblyReference.cache
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.AssemblyInfoInputs.cache
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.AssemblyInfo.cs
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.csproj.CoreCompileInputs.cache
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.csproj.CopyComplete
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\refint\InfernumFables.dll
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\InfernumFables.pdb
+C:\Users\pc\Documents\My Games\Terraria\tModLoader\ModSources\InfernumFables\obj\Debug\net8.0\ref\InfernumFables.dll

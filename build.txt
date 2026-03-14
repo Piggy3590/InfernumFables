@@ -1,0 +1,6 @@
+name = InfernumFables
+displayName = Internum Mode: Fables Styling
+author = Piggy
+version = 0.0.1
+modReferences = CalamityMod, InfernumMode, CalamityFables
+side = Both

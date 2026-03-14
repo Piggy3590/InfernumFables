@@ -1,0 +1,4 @@
+Projectiles: {
+	DoGPortalVisualProjectile.DisplayName: Do G Portal Visual Projectile
+	CosmicWormCinematicProjectile.DisplayName: Cosmic Worm Cinematic Projectile
+}
