@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using CalamityFables.Core;
 using CalamityFables.Helpers;
 using CalamityMod.Skies;
+using InfernumFables.Core;
 
 namespace InfernumFables.Systems
 {
@@ -20,6 +21,9 @@ namespace InfernumFables.Systems
             BurstOutFast,
             ReleaseFight
         }
+        
+        public static int OwnerPlayer = -1;
+        public static bool WormProjectileArrived;
 
         public static CutsceneState State = CutsceneState.Inactive;
         public static bool Active => State != CutsceneState.Inactive;
@@ -74,9 +78,36 @@ namespace InfernumFables.Systems
             State = next;
             Timer = 0;
         }
-
-        public static void BeginPending(Vector2 spawnPos)
+        
+        public static bool ShouldSkipCutscene()
         {
+            var cfg = ModContent.GetInstance<InfernumFablesConfig>();
+            
+            return InfernumFablesWorld.DoGTries >= cfg.DoG.SkipAfterTries;
+        }
+
+        public static void BeginPending(Vector2 spawnPos, int ownerPlayer)
+        {
+            if (ShouldSkipCutscene())
+            {
+                var cfg = ModContent.GetInstance<InfernumFablesConfig>();
+
+                switch (cfg.DoG.SkipMode)
+                {
+                    case CutsceneSkipMode.Short:
+                        State = CutsceneState.OpenPortal;
+                        Timer = 179;
+                        break;
+
+                    case CutsceneSkipMode.Skip:
+                        Reset();
+                        return;
+                }
+            }
+            
+            SpawnFocusPosition = spawnPos;
+            WormProjectileArrived = false;
+            
             CameraManager.HideUI();
             
             SpawnFocusPosition = spawnPos;
@@ -134,7 +165,7 @@ namespace InfernumFables.Systems
         public static void NotifyWormProjectileArrived()
         {
             WaitingForProjectileArrival = false;
-            
+
             if (DoGWhoAmI >= 0 && DoGWhoAmI < Main.maxNPCs && Main.npc[DoGWhoAmI].active)
             {
                 State = CutsceneState.PanToSpawn;
@@ -144,6 +175,9 @@ namespace InfernumFables.Systems
 
         public static void Reset()
         {
+            OwnerPlayer = -1;
+            WormProjectileArrived = false;
+            
             CameraManager.UnHideUI();
             State = CutsceneState.Inactive;
 
@@ -205,6 +239,7 @@ namespace InfernumFables.Systems
             if (!Active)
                 return;
             
+            /*
             if (State != CutsceneState.Inactive && IsDoGMissing() && !WaitingForProjectileArrival)
             {
                 Main.NewText("Devourer of Gods is missing. It is highly likely to be a bug.", 255, 0, 0);
@@ -218,6 +253,7 @@ namespace InfernumFables.Systems
                 Reset();
                 return;
             }
+            */
 
             KeepRiftCentered();
             KeepFinalPortalCentered();
@@ -226,6 +262,7 @@ namespace InfernumFables.Systems
             Timer++;
             SequenceTimeoutTimer++;
 
+            //Main.NewText($"State: {State.ToString()}, Timer: {Timer}");
             switch (State)
             {
                 case CutsceneState.WaitingForSpawn:
@@ -253,7 +290,10 @@ namespace InfernumFables.Systems
 
                 case CutsceneState.BurstOutFast:
                     if (Timer >= PostTeleportCinematicTime)
+                    {
                         SwitchState(CutsceneState.ReleaseFight);
+                        InfernumFablesWorld.DoGTries++;
+                    }
                     break;
 
                 case CutsceneState.ReleaseFight:

@@ -1,1 +1,14 @@
-Test
+Experimental Infernum Extension changes some systems in Calamity Infernum mode.
+
+Current Features:
+[List]
+[*]Replaces the Infernum intro with that of Calamity Fables.
+[*]Added intro animations to some bosses (currently only Devourer of Gods).
+[/List]
+
+Planned Features:
+[List]
+[*] Add some patterns updated in Calamity 2.1 to Infernum patterns.
+[List]
+
+[h3]Works only on Calamity 2.1 or later. It has a basic multiplayer sync system, but it may be unstable.[/h3]

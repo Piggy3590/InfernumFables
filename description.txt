@@ -1,1 +1,1 @@
-Test
+Experimental Infernum Extension changes some systems in Calamity Infernum mode.

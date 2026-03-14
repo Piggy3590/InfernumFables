@@ -1,4 +1,57 @@
+Mods.InfernumFables.Config.DoGIntroSettings: Devourer of Gods
+
+Configs: {
+	CutsceneSkipMode: {
+		Tooltip: ""
+
+		None: {
+			Label: None
+			Tooltip: Does not skip any parts of the animation.
+		}
+
+		Short: {
+			Label: Short
+			Tooltip: Skip parts of the animation to quickly enter the battle.
+		}
+
+		Skip: {
+			Label: Skip
+			Tooltip: Skip or do not play most of the animations (depending on the boss).
+		}
+	}
+
+	DoGConfig: {
+		SkipAfterTries: {
+			Tooltip: Determines how many attempts at the boss battle in that world are required to skip the intro animation.
+			Label: Skip Attempt Count
+		}
+
+		Tooltip: ""
+
+		SkipMode: {
+			Label: Skip Mode
+			Tooltip: When the number of tries exceeds a specified number, determine the animation skip mode for the corresponding boss.
+		}
+
+		DoGTriesCountDisplay: {
+			Tooltip: ""
+			Label: Tries Count (WIP)
+		}
+	}
+
+	InfernumFablesConfig: {
+		DisplayName: Experimental Infernum Extension Config
+
+		DoG: {
+			Label: Devourer of Gods
+			Tooltip: Devourer of Gods Config
+		}
+	}
+}
+
+Config.DoGIntroSettings: Devourer of Gods Header
+
 Projectiles: {
-	DoGPortalVisualProjectile.DisplayName: Do G Portal Visual Projectile
 	CosmicWormCinematicProjectile.DisplayName: Cosmic Worm Cinematic Projectile
+	DoGPortalVisualProjectile.DisplayName: Portal Visual Projectile
 }

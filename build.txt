@@ -1,5 +1,5 @@
 name = InfernumFables
-displayName = Internum Mode: Fables Styling
+displayName = Experimental Infernum Extension
 author = Piggy
 version = 0.0.1
 modReferences = CalamityMod, InfernumMode, CalamityFables

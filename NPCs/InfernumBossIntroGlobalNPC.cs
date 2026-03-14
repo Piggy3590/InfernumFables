@@ -16,6 +16,7 @@ namespace InfernumFables.NPCs
         public override bool InstancePerEntity => true;
 
         private bool playedIntro;
+        private int introTimer;
         
         public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
         {
@@ -28,7 +29,7 @@ namespace InfernumFables.NPCs
         public override void OnSpawn(NPC npc, IEntitySource source)
         {
             playedIntro = false;
-            npc.localAI[3] = 0f;
+            introTimer = 0;
         }
 
         public override void PostAI(NPC npc)
@@ -62,7 +63,7 @@ namespace InfernumFables.NPCs
             playedIntro = false;
         }
 
-        private static bool CanPlayGenericIntro(NPC npc, InfernumBossIntroRegistry.IntroSpec spec)
+        private bool CanPlayGenericIntro(NPC npc, InfernumBossIntroRegistry.IntroSpec spec)
         {
             if (npc.Opacity <= 0.08f)
                 return false;
@@ -77,8 +78,8 @@ namespace InfernumFables.NPCs
             if (npc.Distance(target.Center) > 12000f)
                 return false;
 
-            npc.localAI[3]++;
-            return npc.localAI[3] >= spec.DelayTicks;
+            introTimer++;
+            return introTimer >= spec.DelayTicks;
         }
 
         private static BossIntroCard CreateCard(NPC npc, InfernumBossIntroRegistry.IntroSpec spec)

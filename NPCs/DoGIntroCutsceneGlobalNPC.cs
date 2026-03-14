@@ -3,13 +3,16 @@ using CalamityFables.Helpers;
 using CalamityMod.NPCs.DevourerofGods;
 using CalamityMod.Particles;
 using CalamityMod.Projectiles.Boss;
+using InfernumFables.Core;
 using InfernumFables.Projectiles;
 using InfernumFables.Systems;
 using InfernumMode;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.DoG;
 using InfernumMode.Core.GlobalInstances;
+using InfernumMode.Core.GlobalInstances.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -32,9 +35,6 @@ namespace InfernumFables.NPCs
 
         public override void PostAI(NPC npc)
         {
-            if (Main.dedServ || Main.netMode == NetmodeID.Server)
-                return;
-
             if (DoGCinematicSystem.HasTimedOut())
             {
                 ForceEnd();
@@ -54,7 +54,24 @@ namespace InfernumFables.NPCs
             if (!isHead && !isBody && !isTail)
                 return;
 
-            if (DoGPhase2HeadBehaviorOverride.InPhase2)
+            bool inPhase2 = false;
+            if (WorldSaveSystem.InfernumModeEnabled)
+            {
+                try
+                {
+                    inPhase2 = DoGPhase2HeadBehaviorOverride.InPhase2;
+                }
+                catch
+                {
+                    inPhase2 = false;
+                }
+            }
+            else if (npc.ModNPC is DevourerofGodsHead head)
+            {
+                inPhase2 = head.Phase2Started;
+            }
+
+            if (inPhase2)
             {
                 ForceEnd();
                 return;
@@ -76,7 +93,9 @@ namespace InfernumFables.NPCs
             ref float initialUncoilTimer = ref npc.Infernum().ExtraAI[DoGPhase1HeadBehaviorOverride.InitialUncoilTimerIndex];
             ref float segmentFadeType = ref npc.Infernum().ExtraAI[DoGPhase1HeadBehaviorOverride.BodySegmentFadeTypeIndex];
 
-            npc.TargetClosestIfTargetIsInvalid();
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+                npc.TargetClosestIfTargetIsInvalid();
+            
             Player target = Main.player[npc.target];
             if (!target.active || target.dead)
             {
@@ -89,7 +108,8 @@ namespace InfernumFables.NPCs
                 cutsceneStarted = true;
                 DoGCinematicSystem.BeginSpawned(npc.whoAmI);
 
-                npc.Center = DoGCinematicSystem.SpawnFocusPosition;
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                    npc.Center = DoGCinematicSystem.SpawnFocusPosition;
                 npc.netUpdate = true;
             }
 
@@ -120,7 +140,7 @@ namespace InfernumFables.NPCs
                         SpawnRift(npc);
                     
                     TrySpawnFinalPortalVisualAtLastCrack();
-
+                    
                     if (DoGCinematicSystem.AwaitingTeleport && IsRiftAtFinalCrack())
                     {
                         TeleportEntireDoGToPortalCenter(npc);
@@ -132,6 +152,11 @@ namespace InfernumFables.NPCs
                             DoGCinematicSystem.IntroCardPlayed = true;
                         }
 
+                        SoundStyle style = new SoundStyle("CalamityMod/Sounds/NPCKilled/DevourerDeathImpact") with
+                        {
+                            Volume = .4f, MaxInstances = -1
+                        };
+                        SoundEngine.PlaySound(style);
                         DoGCinematicSystem.SwitchState(DoGCinematicSystem.CutsceneState.BurstOutFast);
                     }
                     break;
@@ -161,19 +186,33 @@ namespace InfernumFables.NPCs
         {
             ForceEnd();
         }
+        
+        public static bool ShouldSkipCutscene()
+        {
+            var cfg = ModContent.GetInstance<InfernumFablesConfig>();
+
+            if (cfg.DoG.SkipAfterTries <= 0)
+                return false;
+
+            return InfernumFablesWorld.DoGTries >= cfg.DoG.SkipAfterTries;
+        }
 
         private static void FreezeSegmentIndividuallyAtPortal(NPC npc)
         {
             Vector2 portalCenter = DoGCinematicSystem.PortalCenter;
 
-            npc.Center = portalCenter;
-            npc.position = portalCenter - npc.Size * 0.5f;
-            npc.velocity = Vector2.Zero;
-            npc.rotation = 0f;
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                npc.Center = portalCenter;
+                npc.position = portalCenter - npc.Size * 0.5f;
+                npc.velocity = Vector2.Zero;
+                npc.rotation = 0f;
+                npc.dontTakeDamage = true;
+                npc.netUpdate = true;
+            }
+
             npc.hide = true;
             npc.Opacity = 0f;
-            npc.dontTakeDamage = true;
-            npc.netUpdate = true;
         }
 
         private static void SpawnRift(NPC npc)
@@ -210,8 +249,6 @@ namespace InfernumFables.NPCs
                     rift.RiftLifetime = 180;
 
                 proj.netUpdate = true;
-                DoGCinematicSystem.RiftProjectileWhoAmI = p;
-                DoGCinematicSystem.RiftHasBeenSpawned = true;
             }
         }
 

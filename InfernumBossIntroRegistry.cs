@@ -61,7 +61,7 @@ namespace InfernumFables
 
             RegisterCalamity(
                 candidateNames: new[] { "CalamitasClone" },
-                infernumIntroKey: "CalamitasCloneIntroScreen",
+                infernumIntroKey: "CalamitasShadowIntroScreen",
                 edgeColor: new Color(255, 70, 100) * 0.45f,
                 name1: new Color(255, 120, 160),
                 name2: new Color(255, 210, 120));
@@ -84,23 +84,23 @@ namespace InfernumFables
             RegisterCalamity(
                 candidateNames: new[] { "AstrumDeusHead" },
                 infernumIntroKey: "AstrumDeusIntroScreen",
-                edgeColor: new Color(120, 160, 255) * 0.45f,
-                name1: new Color(190, 210, 255),
+                edgeColor: new Color(120, 160, 120) * 0.45f,
+                name1: new Color(200, 210, 120),
                 name2: new Color(170, 140, 255));
 
             RegisterCalamity(
                 candidateNames: new[] { "PlaguebringerGoliath" },
                 infernumIntroKey: "PBGIntroScreen",
-                edgeColor: new Color(170, 255, 60) * 0.45f,
-                name1: new Color(220, 255, 120),
-                name2: new Color(255, 220, 80));
+                edgeColor: new Color(60, 255, 60) * 0.45f,
+                name1: new Color(120, 255, 120),
+                name2: new Color(100, 220, 100));
 
             RegisterCalamity(
                 candidateNames: new[] { "RavagerBody" },
                 infernumIntroKey: "RavagerIntroScreen",
-                edgeColor: new Color(170, 100, 70) * 0.45f,
-                name1: new Color(240, 200, 170),
-                name2: new Color(255, 140, 90));
+                edgeColor: new Color(170, 100, 80) * 0.45f,
+                name1: new Color(240, 190, 180),
+                name2: new Color(255, 120, 1100));
 
             RegisterCalamity(
                 candidateNames: new[] { "GreatSandShark" },
@@ -186,7 +186,7 @@ namespace InfernumFables
 
             RegisterCalamity(
                 candidateNames: new[] { "SupremeCalamitas" },
-                infernumIntroKey: "SupremeCalamitasIntroScreen",
+                infernumIntroKey: "SCalIntroScreen",
                 edgeColor: new Color(255, 60, 90) * 0.45f,
                 name1: new Color(255, 120, 150),
                 name2: new Color(255, 200, 110),

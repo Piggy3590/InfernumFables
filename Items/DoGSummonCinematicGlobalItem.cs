@@ -20,34 +20,33 @@ namespace InfernumFables.Projectiles
 
             if (item.type == ModContent.ItemType<CosmicWorm>())
             {
-                Vector2 toMouse = Main.MouseWorld - player.Center;
-                if (toMouse.LengthSquared() < 0.001f)
-                    toMouse = new Vector2(player.direction, 0f);
-                
-                player.direction = toMouse.X >= 0f ? 1 : -1;
-                player.ChangeDir(player.direction);
-                
-                Vector2 portalTarget = player.Center + toMouse.SafeNormalize(Vector2.UnitX * player.direction) * 4000f;
-
-                DoGCinematicSystem.BeginPending(portalTarget);
-                
-                Vector2 throwVelocity = toMouse.SafeNormalize(Vector2.UnitX * player.direction) * 10f;
-                throwVelocity.Y -= 7f;
-
-                int p = Projectile.NewProjectile(
-                    new EntitySource_Misc("InfernumFables_CosmicWormThrow"),
-                    player.Center,
-                    throwVelocity,
-                    ModContent.ProjectileType<CosmicWormCinematicProjectile>(),
-                    0,
-                    0f,
-                    Main.myPlayer
-                );
-
-                if (p >= 0 && p < Main.maxProjectiles)
+                if (Main.myPlayer == player.whoAmI)
                 {
-                    Main.projectile[p].Center = player.Center;
-                    DoGCinematicSystem.NotifyWormProjectileSpawned(p);
+                    Vector2 toMouse = Main.MouseWorld - player.Center;
+                    if (toMouse.LengthSquared() < 0.001f)
+                        toMouse = new Vector2(player.direction, 0f);
+                    
+                    player.direction = toMouse.X >= 0f ? 1 : -1;
+                    player.ChangeDir(player.direction);
+                    
+                    Vector2 portalTarget = player.Center + toMouse.SafeNormalize(Vector2.UnitX * player.direction) * 4000f;
+                    
+                    DoGCinematicSystem.BeginPending(portalTarget, player.whoAmI);
+                    if (Main.netMode != NetmodeID.SinglePlayer)
+                        InfernumFables.SendDoGBeginPending(portalTarget, player.whoAmI);
+                    
+                    Vector2 throwVelocity = toMouse.SafeNormalize(Vector2.UnitX * player.direction) * 10f;
+                    throwVelocity.Y -= 7f;
+
+                    int p = Projectile.NewProjectile(
+                        new EntitySource_Misc("InfernumFables_CosmicWormThrow"),
+                        player.Center,
+                        throwVelocity,
+                        ModContent.ProjectileType<CosmicWormCinematicProjectile>(),
+                        0,
+                        0f,
+                        player.whoAmI
+                    );
                 }
             }
 

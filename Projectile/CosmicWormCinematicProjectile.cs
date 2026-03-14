@@ -3,6 +3,8 @@ using InfernumFables.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,7 +18,9 @@ namespace InfernumFables.Projectiles
         public ref float Phase => ref Projectile.ai[1];
 
         private const int ArcTime = 50;
-        private const int HomingTime = 30;
+        private const int ArcTimeShort = 24;
+        private const int HomingTime = 15;
+        private const int HomingTimeShort = 10;
         private const float ArrivalDistance = 250f;
         
         public ref float SpinVelocity => ref Projectile.localAI[0];
@@ -142,6 +146,21 @@ namespace InfernumFables.Projectiles
 
         public override void AI()
         {
+            if (Main.netMode != NetmodeID.Server && Time == 0f)
+            {
+                DoGCinematicSystem.NotifyWormProjectileSpawned(Projectile.whoAmI);
+                SoundStyle style = new SoundStyle("InfernumMode/Assets/Sounds/Custom/BereftVassal/MyrindaelThrow") with
+                {
+                    Volume = .4f, MaxInstances = -1, Pitch = 0.2f
+                };
+                SoundStyle style2 = new SoundStyle("CalamityFables/Sounds/CrabulonDrops/MyceliumHookThrow") with
+                {
+                    Volume = .3f, MaxInstances = -1, Pitch = 0.2f
+                };
+                SoundEngine.PlaySound(style, Projectile.position);
+                SoundEngine.PlaySound(style2, Projectile.position);
+            }
+            
             Time++;
 
             Vector2 target = DoGCinematicSystem.PortalCenter;
@@ -155,7 +174,9 @@ namespace InfernumFables.Projectiles
                 Projectile.velocity.Y += 0.20f;
                 Projectile.velocity *= 0.992f;
 
-                if (Time >= ArcTime)
+                float arcT = DoGCinematicSystem.ShouldSkipCutscene() ? ArcTimeShort : ArcTime;
+                
+                if (Time >= arcT)
                 {
                     Phase = 1f;
                     Time = 0f;
@@ -166,7 +187,9 @@ namespace InfernumFables.Projectiles
             {
                 Vector2 toTarget = Projectile.Center.DirectionTo(target);
 
-                float homingInterpolant = Utils.GetLerpValue(0f, HomingTime, Time, true);
+                float homingT = DoGCinematicSystem.ShouldSkipCutscene() ? HomingTimeShort : HomingTime;
+                
+                float homingInterpolant = Utils.GetLerpValue(0f, homingT, Time, true);
                 float speed = MathHelper.Lerp(1f, 140f, homingInterpolant);
                 
                 Projectile.velocity = Vector2.Lerp(Projectile.velocity, toTarget * speed, 0.12f);
@@ -188,8 +211,7 @@ namespace InfernumFables.Projectiles
                     Projectile.Center = target;
                     Projectile.velocity = Vector2.Zero;
 
-                    if (Main.netMode != NetmodeID.MultiplayerClient)
-                        DoGCinematicSystem.NotifyWormProjectileArrived();
+                    DoGCinematicSystem.NotifyWormProjectileArrived();
 
                     Projectile.Kill();
                 }
