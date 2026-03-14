@@ -611,7 +611,7 @@ namespace InfernumFables.NPCs
                 nameColorChroma2: new Color(90, 220, 255)
             )
             {
-                music = null,
+                music = new MusicTrackInfo("Scourge of The Universe", "DM DOKURO"),
                 slant = 0.30f,
                 shiftDown = 0.08f
             };

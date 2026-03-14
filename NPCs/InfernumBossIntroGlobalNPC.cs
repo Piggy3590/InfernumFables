@@ -105,7 +105,7 @@ namespace InfernumFables.NPCs
                 nameColorChroma2: spec.NameColor2
             )
             {
-                music = new MusicTrackInfo("Scourge of The Universe", "DM DOKURO"),
+                music = null,
                 slant = 0.30f,
                 shiftDown = 0.08f
             };
